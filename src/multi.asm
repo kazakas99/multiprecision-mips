@@ -1,7 +1,33 @@
-# multi.asm - kelių žodžių (128 bitų) sveikųjų skaičių aritmetika MIPS.
-# Skaičiai saugomi kaip 4 žodžių masyvai, jauniausias žodis pirmas.
-# Įvestis: skaičiai A ir B .data dalyje.
-# Išvestis: A+B ir A-B šešioliktainiu formatu (Run I/O lange).
+# multi.asm - keliu zodziu (128 bitu) sveikuju skaiciu aritmetika MIPS
+# Autorius: Edvin Katenel
+#
+# Ka daro programa:
+#   Sudeda ir atima du 128 bitu skaicius be zenklo (A + B ir A - B)
+#   ir atspausdina rezultatus sesioliktainiu formatu.
+#
+# Algoritmas:
+#   Sudetis ir atimtis "stulpeliu", kaip mokykloje, tik vienas
+#   "skaitmuo" yra 32 bitu zodis. Einama nuo jauniausio zodzio
+#   prie vyriausio; sudedant i kita zodi perkeliama pernasa (carry),
+#   atimant - skola (borrow).
+#
+# Skaiciu saugojimas:
+#   Kiekvienas skaicius yra 4 zodziu (16 baitu) masyvas,
+#   jauniausias zodis pirmas (zemiausiu adresu).
+#
+# Ypatumai:
+#   MIPS neturi pernasos veliavos (carry flag) ir komandos "add with
+#   carry", todel pernasa ir skola nustatomos rankiniu budu su sltu:
+#   sudetyje pernasa yra, jei suma < vieno is demenu;
+#   atimtyje skola yra, jei A[i] < B[i] arba tarpinis rezultatas < ankstesne skola.
+#   Naudojamos addu/subu, kad perpildymas nesukeltu isimties.
+#
+# Ivestis:
+#   Skaiciai A ir B, irasyti .data dalyje.
+#
+# Isvestis (MARS "Run I/O" lange):
+#   A, B, A + B su galutine pernasa ir A - B su galutine skola.
+#   Zodziai atskirti simboliu "_", vyriausias zodis pirmas.
 
 .data
 A:    .word 0xFFFFFFFF, 0xFFFFFFFF, 0x00000001, 0x00000000  # A (jauniausias zodis pirmas)
