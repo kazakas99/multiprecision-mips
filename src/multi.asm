@@ -42,3 +42,12 @@ main:
         la    $a0, nl               # naujos eilutes adresas
         li    $v0, 4                # syscall 4 - spausdinti eilute
         syscall                     # spausdinam
+
+        la    $a0, msgB             # teksto "B = 0x" adresas
+        li    $v0, 4                # syscall 4 - spausdinti eilute
+        syscall                     # spausdinam
+        la    $a0, B                # B adresas
+        jal   print128              # spausdinam B sesioliktainiu
+        la    $a0, nl               # naujos eilutes adresas
+        li    $v0, 4                # syscall 4 - spausdinti eilute
+        syscall                     # spausdinam
