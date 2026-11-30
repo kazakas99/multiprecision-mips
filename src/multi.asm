@@ -17,3 +17,17 @@ msgP: .asciiz "   (skola: "                                 # galutines skolos t
 rpar: .asciiz ")\n"                                         # uzdaranti skliausta ir nauja eilute
 nl:   .asciiz "\n"                                          # nauja eilute
 sep:  .asciiz "_"                                           # skirtukas tarp zodziu
+
+
+.text
+.globl main                         # programos pradzios zyme matoma MARS
+main:
+        la    $a0, A                # $a0 = A adresas
+        la    $a1, B                # $a1 = B adresas
+        la    $a2, SUM              # $a2 = rezultato SUM adresas
+        jal   add128                # SUM = A + B, $v0 = pernasa
+        move  $s0, $v0              # issaugom galutine pernasa
+
+        la    $a0, A                # $a0 = A adresas
+        la    $a1, B                # $a1 = B adresas
+        la    $a2, DIF              # $a2 = rezultato DIF adresas
