@@ -31,3 +31,5 @@ main:
         la    $a0, A                # $a0 = A adresas
         la    $a1, B                # $a1 = B adresas
         la    $a2, DIF              # $a2 = rezultato DIF adresas
+        jal   sub128                # DIF = A - B, $v0 = skola
+        move  $s1, $v0              # issaugom galutine skola
