@@ -77,3 +77,33 @@ main:
         la    $a0, nl               # naujos eilutes adresas
         li    $v0, 4                # syscall 4 - spausdinti eilute
         syscall                     # spausdinam
+
+# print128: spausdina 128 bitu skaiciu sesioliktainiu, vyriausias zodis pirmas
+# $a0 = skaiciaus adresas
+print128:
+        addi  $t0, $a0, 12          # $t0 = vyriausio zodzio adresas
+        li    $t1, 4                # $t1 = kiek zodziu spausdinti
+p_word:
+        lw    $t2, 0($t0)           # $t2 = spausdinamas zodis
+        li    $t3, 8                # $t3 = 8 hex skaitmenys zodyje
+p_digit:
+        srl   $t4, $t2, 28          # $t4 = virsutiniai 4 bitai (vienas hex skaitmuo)
+        sll   $t2, $t2, 4           # pastumiam zodi, kad kitas skaitmuo butu virsuje
+        addi  $t4, $t4, 48          # skaicius -> simbolis ('0' = 48)
+        ble   $t4, 57, p_out        # jei '0'..'9', spausdinti
+        addi  $t4, $t4, 7           # kitaip 'A'..'F' (58 + 7 = 65 = 'A')
+p_out:
+        move  $a0, $t4              # $a0 = simbolis
+        li    $v0, 11               # syscall 11 - spausdinti simboli
+        syscall                     # spausdinam skaitmeni
+        addi  $t3, $t3, -1          # vienu skaitmeniu maziau
+        bnez  $t3, p_digit          # kartoti, kol liko skaitmenu
+        addi  $t0, $t0, -4          # pereiti prie jaunesnio zodzio
+        addi  $t1, $t1, -1          # vienu zodziu maziau
+        beqz  $t1, p_end            # jei zodziu nebeliko, baigti
+        la    $a0, sep              # skirtuko "_" adresas
+        li    $v0, 4                # syscall 4 - spausdinti eilute
+        syscall                     # spausdinam "_"
+        j     p_word                # spausdinti kita zodi
+p_end:
+        jr    $ra                   # grizti is proceduros
