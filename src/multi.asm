@@ -48,17 +48,17 @@ sep:  .asciiz "_"                                           # skirtukas tarp zod
 .text
 .globl main                         # programos pradzios zyme matoma MARS
 main:
-        la    $a0, A                # $a0 = A adresas
-        la    $a1, B                # $a1 = B adresas
-        la    $a2, SUM              # $a2 = rezultato SUM adresas
-        jal   add128                # SUM = A + B, $v0 = pernasa
-        move  $s0, $v0              # issaugom galutine pernasa
+#        la    $a0, A                # $a0 = A adresas
+#        la    $a1, B                # $a1 = B adresas
+#        la    $a2, SUM              # $a2 = rezultato SUM adresas
+#        jal   add128                # SUM = A + B, $v0 = pernasa
+#        move  $s0, $v0              # issaugom galutine pernasa
 
-        la    $a0, A                # $a0 = A adresas
-        la    $a1, B                # $a1 = B adresas
-        la    $a2, DIF              # $a2 = rezultato DIF adresas
-        jal   sub128                # DIF = A - B, $v0 = skola
-        move  $s1, $v0              # issaugom galutine skola
+#        la    $a0, A                # $a0 = A adresas
+#        la    $a1, B                # $a1 = B adresas
+#        la    $a2, DIF              # $a2 = rezultato DIF adresas
+#        jal   sub128                # DIF = A - B, $v0 = skola
+#        move  $s1, $v0              # issaugom galutine skola
         
         la    $a0, msgA             # teksto "A = 0x" adresas
         li    $v0, 4                # syscall 4 - spausdinti eilute
@@ -77,6 +77,9 @@ main:
         la    $a0, nl               # naujos eilutes adresas
         li    $v0, 4                # syscall 4 - spausdinti eilute
         syscall                     # spausdinam
+
+        li    $v0, 10               # syscall 10 - baigti programa
+        syscall                     # baigiam
 
 # print128: spausdina 128 bitu skaiciu sesioliktainiu, vyriausias zodis pirmas
 # $a0 = skaiciaus adresas
