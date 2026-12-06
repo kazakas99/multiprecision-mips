@@ -81,6 +81,28 @@ main:
         li    $v0, 10               # syscall 10 - baigti programa
         syscall                     # baigiam
 
+# add128: C = X + Y (128 bitu).  $a0 = X, $a1 = Y, $a2 = C.  Grazina $v0 = pernasa.
+add128:
+        li    $t0, 0                # pernasa = 0
+        li    $t1, 0                # poslinkis baitais (zodzio indeksas * 4)
+add_loop:
+        addu  $t2, $a0, $t1         # X[i] adresas
+        lw    $t3, 0($t2)           # $t3 = X[i]
+        addu  $t2, $a1, $t1         # Y[i] adresas
+        lw    $t4, 0($t2)           # $t4 = Y[i]
+        addu  $t5, $t3, $t4         # $t5 = X[i] + Y[i] (be perpildymo isimties)
+        sltu  $t6, $t5, $t3         # pernasa1 = 1, jei suma mazesne uz X[i]
+        addu  $t7, $t5, $t0         # pridedam ankstesne pernasa
+        sltu  $t8, $t7, $t5         # pernasa2 = 1, jei vel persipyle
+        or    $t0, $t6, $t8         # nauja pernasa = pernasa1 | pernasa2
+        addu  $t2, $a2, $t1         # C[i] adresas
+        sw    $t7, 0($t2)           # C[i] = rezultatas
+        addiu $t1, $t1, 4           # pereinam prie kito zodzio
+        slti  $t9, $t1, 16          # ar dar liko zodziu (poslinkis < 16)?
+        bne   $t9, $zero, add_loop  # jei taip - kartojam
+        move  $v0, $t0              # grazinam galutine pernasa
+        jr    $ra                   # griztam is funkcijos
+
 # print128: spausdina 128 bitu skaiciu sesioliktainiu, vyriausias zodis pirmas
 # $a0 = skaiciaus adresas
 print128:
