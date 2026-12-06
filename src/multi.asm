@@ -54,11 +54,11 @@ main:
         jal   add128                # SUM = A + B, $v0 = pernasa
         move  $s0, $v0              # issaugom galutine pernasa
 
-#        la    $a0, A                # $a0 = A adresas
-#        la    $a1, B                # $a1 = B adresas
-#        la    $a2, DIF              # $a2 = rezultato DIF adresas
-#        jal   sub128                # DIF = A - B, $v0 = skola
-#        move  $s1, $v0              # issaugom galutine skola
+        la    $a0, A                # $a0 = A adresas
+        la    $a1, B                # $a1 = B adresas
+        la    $a2, DIF              # $a2 = rezultato DIF adresas
+        jal   sub128                # DIF = A - B, $v0 = skola
+        move  $s1, $v0              # issaugom galutine skola
         
         la    $a0, msgA             # teksto "A = 0x" adresas
         li    $v0, 4                # syscall 4 - spausdinti eilute
@@ -87,6 +87,21 @@ main:
         li    $v0, 4                # syscall 4 - spausdinti eilute
         syscall                     # spausdinam
         move  $a0, $s0              # pernasa (0 arba 1)
+        li    $v0, 1                # syscall 1 - spausdinti sveika skaiciu
+        syscall                     # spausdinam
+        la    $a0, rpar             # teksto ")\n" adresas
+        li    $v0, 4                # syscall 4 - spausdinti eilute
+        syscall                     # spausdinam
+
+        la    $a0, msgD             # teksto "A - B = 0x" adresas
+        li    $v0, 4                # syscall 4 - spausdinti eilute
+        syscall                     # spausdinam
+        la    $a0, DIF              # DIF adresas
+        jal   print128              # spausdinam skirtuma
+        la    $a0, msgP             # teksto "(skola: " adresas
+        li    $v0, 4                # syscall 4 - spausdinti eilute
+        syscall                     # spausdinam
+        move  $a0, $s1              # skola (0 arba 1)
         li    $v0, 1                # syscall 1 - spausdinti sveika skaiciu
         syscall                     # spausdinam
         la    $a0, rpar             # teksto ")\n" adresas
