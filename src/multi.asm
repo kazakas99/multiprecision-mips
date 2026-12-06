@@ -118,6 +118,28 @@ add_loop:
         move  $v0, $t0              # grazinam galutine pernasa
         jr    $ra                   # griztam is funkcijos
 
+# sub128: C = X - Y (128 bitu).  $a0 = X, $a1 = Y, $a2 = C.  Grazina $v0 = skola.
+sub128:
+        li    $t0, 0                # skola = 0
+        li    $t1, 0                # poslinkis baitais
+sub_loop:
+        addu  $t2, $a0, $t1         # X[i] adresas
+        lw    $t3, 0($t2)           # $t3 = X[i]
+        addu  $t2, $a1, $t1         # Y[i] adresas
+        lw    $t4, 0($t2)           # $t4 = Y[i]
+        subu  $t5, $t3, $t4         # $t5 = X[i] - Y[i] (be perpildymo isimties)
+        sltu  $t6, $t3, $t4         # skola1 = 1, jei X[i] < Y[i]
+        subu  $t7, $t5, $t0         # atimam ankstesne skola
+        sltu  $t8, $t5, $t0         # skola2 = 1, jei tarpinis < skola
+        or    $t0, $t6, $t8         # nauja skola = skola1 | skola2
+        addu  $t2, $a2, $t1         # C[i] adresas
+        sw    $t7, 0($t2)           # C[i] = rezultatas
+        addiu $t1, $t1, 4           # pereinam prie kito zodzio
+        slti  $t9, $t1, 16          # ar dar liko zodziu?
+        bne   $t9, $zero, sub_loop  # jei taip - kartojam
+        move  $v0, $t0              # grazinam galutine skola
+        jr    $ra                   # griztam is funkcijos
+
 # print128: spausdina 128 bitu skaiciu sesioliktainiu, vyriausias zodis pirmas
 # $a0 = skaiciaus adresas
 print128:
