@@ -24,4 +24,4 @@ arba
 Rezultatas atspausdinamas ekrane ir issaugomas `results/output.txt`.
 `make clean` istrina rezultato faila.
 
-MARS emuliatorius (`tools/Mars45.jar`) yra repozitorijoje, atskirai siustis nereikia.
+MARS 4.5 emuliatorius į repozitoriją neįtrauktas, nes jį galima laisvai atsisiųsti. Atsisiųskite Mars4_5.jar iš https://github.com/dpetersanderson/MARS/releases ir įdėkite į tools/ aplanką kaip tools/Mars45.jar.
