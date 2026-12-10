@@ -1,0 +1,5 @@
+# Linux skriptams visada LF eilutes pabaigos (kitaip bash ir make neveikia)
+*.sh      text eol=lf
+Makefile  text eol=lf
+*.jar     binary
+*.png     binary
