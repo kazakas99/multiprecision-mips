@@ -1,0 +1,36 @@
+Script started on 2026-12-11 13:11:47+02:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mlsb_release -a[27mlsb_release -a
+[?2004lNo LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04.1 LTS
+Release:	26.04
+Codename:	resolute
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7muname -a[27muname -a
+[?2004lLinux DESKTOP-5R6J23Q 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mjava -version[27mjava -version
+[?2004lopenjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mmake[27mmake
+[?2004lmkdir -p results
+java -jar tools/Mars45.jar nc src/multi.asm > results/output.txt
+Dec 11, 2026 1:12:06 PM java.util.prefs.FileSystemPreferences setupUserRoot
+INFO: Created user preferences directory.
+cat results/output.txt
+A     = 0x00000000_00000001_FFFFFFFF_FFFFFFFF
+B     = 0x00000000_00000000_00000000_00000001
+A + B = 0x00000000_00000002_00000000_00000000   (pernasa: 0)
+A - B = 0x00000000_00000001_FFFFFFFF_FFFFFFFE   (skola: 0)
+
+Rezultatas issaugotas: results/output.txt
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7m./run.sh[27m./run.sh
+[?2004lA     = 0x00000000_00000001_FFFFFFFF_FFFFFFFF
+B     = 0x00000000_00000000_00000000_00000001
+A + B = 0x00000000_00000002_00000000_00000000   (pernasa: 0)
+A - B = 0x00000000_00000001_FFFFFFFF_FFFFFFFE   (skola: 0)
+
+Rezultatas issaugotas: results/output.txt
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mexit[27mexit
+[?2004lexit
+
+Script done on 2026-12-11 13:12:13+02:00 [COMMAND_EXIT_CODE="0"]
