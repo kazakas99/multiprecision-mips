@@ -1,0 +1,45 @@
+Script started on 2026-12-11 13:19:05+02:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mlscpu | grep "Model name"[27mlscpu | grep "Model name"
+[?2004l[01;31m[KModel name[m[K:                              AMD Ryzen 5 5600 6-Core Processor
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mtime java -jar tools/Mars45.jar nc src/multi.asm[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctime java -jar tools/Mars45.jar nc src/multi.asm
+[?2004lA     = 0x00000000_00000001_FFFFFFFF_FFFFFFFF
+B     = 0x00000000_00000000_00000000_00000001
+A + B = 0x00000000_00000002_00000000_00000000   (pernasa: 0)
+A - B = 0x00000000_00000001_FFFFFFFF_FFFFFFFE   (skola: 0)
+
+
+real	0m0.345s
+user	0m0.794s
+sys	0m0.160s
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mtime java -jar tools/Mars45.jar nc src/multi.asm[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctime java -jar tools/Mars45.jar nc src/multi.asm
+[?2004lA     = 0x00000000_00000001_FFFFFFFF_FFFFFFFF
+B     = 0x00000000_00000000_00000000_00000001
+A + B = 0x00000000_00000002_00000000_00000000   (pernasa: 0)
+A - B = 0x00000000_00000001_FFFFFFFF_FFFFFFFE   (skola: 0)
+
+
+real	0m0.332s
+user	0m0.777s
+sys	0m0.126s
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mtime java -jar tools/Mars45.jar nc src/multi.asm[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctime java -jar tools/Mars45.jar nc src/multi.asm
+[?2004lA     = 0x00000000_00000001_FFFFFFFF_FFFFFFFF
+B     = 0x00000000_00000000_00000000_00000001
+A + B = 0x00000000_00000002_00000000_00000000   (pernasa: 0)
+A - B = 0x00000000_00000001_FFFFFFFF_FFFFFFFE   (skola: 0)
+
+
+real	0m0.334s
+user	0m0.752s
+sys	0m0.149s
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mjava -jar tools/Mars45.jar nc ic src/multi.asm[27mjava -jar tools/Mars45.jar nc ic src/multi.asm
+[?2004lA     = 0x00000000_00000001_FFFFFFFF_FFFFFFFF
+B     = 0x00000000_00000000_00000000_00000001
+A + B = 0x00000000_00000002_00000000_00000000   (pernasa: 0)
+A - B = 0x00000000_00000001_FFFFFFFF_FFFFFFFE   (skola: 0)
+
+1788
+
+[?2004h]0;edvin@DESKTOP-5R6J23Q: ~/multiprecision-mips[01;32medvin@DESKTOP-5R6J23Q[00m:[01;34m~/multiprecision-mips[00m$ [7mexit[27mexit
+[?2004lexit
+
+Script done on 2026-12-11 13:19:29+02:00 [COMMAND_EXIT_CODE="0"]
