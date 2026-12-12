@@ -1,27 +1,39 @@
 # multiprecision-mips
-Multiple-precision arithmetic in MIPS assembly, run in the MARS emulator
+
+128 bitų sveikųjų skaičių sudėtis ir atimtis MIPS asembleriu, vykdoma MARS emuliatoriuje.
+
+**Ataskaita (techninis pranešimas):** [docs/report.pdf](docs/report.pdf), šaltinis [docs/report.md](docs/report.md).
 
 ## Paleidimas (Linux: Ubuntu, Debian, Mint)
 
 Reikia Java ir make:
 
-```sh
-sudo apt install default-jre make
-```
+    sudo apt install default-jre make
 
-Paleisti programa ir issaugoti rezultata viena komanda:
+MARS 4.5 emuliatorius į repozitoriją neįtrauktas. Atsisiųskite `Mars4_5.jar` iš
+https://github.com/dpetersanderson/MARS/releases ir įdėkite į `tools/` aplanką kaip `tools/Mars45.jar`.
 
-```sh
-make
-```
+Paleisti programą ir išsaugoti rezultatą viena komanda:
+
+    make
 
 arba
 
-```sh
-./run.sh
-```
+    ./run.sh
 
-Rezultatas atspausdinamas ekrane ir issaugomas `results/output.txt`.
-`make clean` istrina rezultato faila.
+Rezultatas atspausdinamas ekrane ir išsaugomas `results/output.txt`. `make clean` ištrina rezultato failą.
 
-MARS 4.5 emuliatorius i repozitorija neitrauktas. Atsisiuskite Mars4_5.jar is https://github.com/dpetersanderson/MARS/releases ir idekite i tools/ aplanka kaip tools/Mars45.jar.
+Ataskaitos PDF iš naujo sugeneruojamas taip:
+
+    sudo apt install pandoc texlive-xetex fonts-liberation fonts-dejavu
+    make report
+
+## Aplankai
+
+| Kelias | Turinys |
+|---|---|
+| `src/multi.asm` | programos išeities tekstas |
+| `docs/` | ataskaita (Markdown ir PDF) |
+| `results/` | programos išvestys, Linux sesija, laiko matavimai |
+| `screenshots/` | ekrano nuotraukos iš MARS |
+| `Makefile`, `run.sh` | automatinis paleidimas |
